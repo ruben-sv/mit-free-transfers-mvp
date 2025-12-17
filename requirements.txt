@@ -1,0 +1,22 @@
+python-dateutil>=2.8.0
+joblib
+
+# Jupyter & kernel
+jupyter
+ipykernel
+
+# Treatment and analysis of data
+pandas
+numpy
+
+# Basic and advanced visualization
+matplotlib
+seaborn
+plotly
+kaleido
+scikit-posthocs
+
+# Statistics and exploratory analysis
+scipy
+statsmodels
+scikit-learn
