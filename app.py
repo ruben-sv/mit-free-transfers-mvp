@@ -116,10 +116,10 @@ unique_macro_positions = sorted(list(data["macro_position"].dropna().unique()))
 macro_positions = ["Any"] + unique_macro_positions
 
 # Create list of ages from 16 to 36
-age_options = ["Any"] + list(range(16, 37))
+age_options = ["Any"] + list(range(16, 41))
 
 # Create 3 columns
-c1, c2, c3, c4, c5 = st.columns(5)
+c1, c6, c2, c3, c4, c5 = st.columns(6)
 
 with c1:
     # Age Filter
@@ -145,9 +145,14 @@ with c4:
         max_value=24,
         value=18,
         step=6)
+with c6:
+    # Age Filter
+    selected_max_age = st.selectbox("Maximum age of the players:", age_options, index=0) 
+
 
 # Process Filter Values
 final_age = None if selected_age == "Any" else selected_age
+final_max_age = None if selected_max_age == "Any" else selected_max_age
 final_nationality = None if selected_nationality == "Any" else selected_nationality
 final_position =  None if selected_position == "Any" else selected_position
 
@@ -173,7 +178,7 @@ if run_btn and club_info is not None:
     if final_position is not None:
         with st.spinner(f"Analyzing {club_info['club_name']} statistics..."):
         
-            result = oipCal.calculate_oip_team(df=data, team_id= target_id, initial_date= final_date, min_age = final_age, nationality = final_nationality,  t_window=window_considered, macro_position=final_position, min_value=market_value)  
+            result = oipCal.calculate_oip_team(df=data, team_id= target_id, initial_date= final_date, min_age = final_age, max_age=final_max_age, nationality = final_nationality,  t_window=window_considered, macro_position=final_position, min_value=market_value)  
             result = result[result["oip"] > 0].head(10)
 
             if result is not None and not result.empty:
@@ -218,6 +223,6 @@ if run_btn and club_info is not None:
                 )
                 
             else:
-                st.warning(f"No players found with the selected filters (Age: {selected_age}, Nationality: {selected_nationality}). Try relaxing the filters.")
+                st.warning(f"No players found with the selected filters (Age: {selected_age}, Maximum Age: {selected_max_age}, Nationality: {selected_nationality}). Try relaxing the filters.")
     else:
         st.error("Error: No macro position was selected.")
